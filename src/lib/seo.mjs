@@ -28,7 +28,7 @@ export const ogImage = {
 
 /** Descriptive document titles. The layout appends " — jerboa docs". */
 export const seoTitles = {
-  'getting-started': 'Install and run jerboa unikernels',
+  'getting-started': 'Install jerboa and run your first unikernel VM',
   'build-concepts': 'How jerboa build makes Nanos unikernels',
   architecture: 'jerboa architecture: CLI, daemon and VMs',
   benchmarks: 'jerboa unikernel benchmarks versus Docker',
@@ -63,6 +63,8 @@ export function seoTitleFor(slug, title, override) {
  * These win over the jerboa/docs frontmatter description.
  */
 export const seoDescriptions = {
+  'getting-started':
+    'Install jerboa on Linux, macOS or Windows (WSL2), then build and run your first unikernel VM in minutes. Copy-paste commands for networks, volumes and compose.',
   macos:
     'Build the native jerboa unikernel port on Apple Silicon from source: ARM64 tools, QEMU on HVF, and the limits of this preview.',
   'macos-guide':
