@@ -145,27 +145,38 @@ function frontValue(file, key) {
   return line ? JSON.parse(line[1]) : undefined;
 }
 
-function assertSnippet(label, text) {
+function assertSnippet(label, text, { unikernel = true } = {}) {
   if (!text) fail(`${label} is empty`);
   if (!/\bjerboa\b/i.test(text)) fail(`${label} does not name jerboa`);
-  if (!/unikernel/i.test(text)) fail(`${label} does not say unikernel`);
+  if (unikernel && !/unikernel/i.test(text)) fail(`${label} does not say unikernel`);
   if (text.length > 160) fail(`${label} is ${text.length} characters`);
 }
 
 const guideTitle = seoTitleFor('macos-guide', 'Using Jerboa on macOS', frontValue('macos-guide.md', 'seoTitle'));
 const portTitle = seoTitleFor('macos', 'macOS Apple Silicon', frontValue('macos.md', 'seoTitle'));
 assertSnippet('macos-guide title', guideTitle);
-assertSnippet('macos title', portTitle);
+// The source-build title names the port, not the unikernel.
+assertSnippet('macos title', portTitle, { unikernel: false });
 if (guideTitle === portTitle) fail('macOS titles are identical');
 if (guideTitle === 'Install and run jerboa unikernels on macOS') fail('macos-guide title still competes with the port page');
 if (portTitle === 'jerboa on Apple Silicon with Nanos unikernels') fail('macos title is still the broad Apple Silicon query');
-if (!guideTitle.startsWith('Install and use ')) fail(`macos-guide title does not lead with the install guide: ${guideTitle}`);
-if (!portTitle.startsWith('Build the native ')) fail(`macos title does not lead with the port: ${portTitle}`);
+if (guideTitle !== 'Install jerboa on macOS: unikernel VMs with Spark') {
+  fail(`macos-guide title does not lead with the install guide: ${guideTitle}`);
+}
+if (portTitle !== 'Build jerboa from source on macOS (advanced)') {
+  fail(`macos title does not lead with the source build: ${portTitle}`);
+}
 
 const guideDescription = seoDescriptionFor('macos-guide', frontValue('macos-guide.md', 'description'));
 const portDescription = seoDescriptionFor('macos', frontValue('macos.md', 'description'));
 assertSnippet('macos-guide description', guideDescription);
-assertSnippet('macos description', portDescription);
+assertSnippet('macos description', portDescription, { unikernel: false });
+if (guideDescription !== 'Install jerboa on Apple Silicon from the DMG and run unikernel VMs with Spark, the native Hypervisor.framework engine. Desktop app, CLI, networking and compose.') {
+  fail(`macos-guide description is not the install snippet: ${guideDescription}`);
+}
+if (portDescription !== 'Advanced: build the native jerboa port for Apple Silicon from source with the ARM64 toolchain and QEMU on HVF. For everyday use, see the macOS guide with Spark.') {
+  fail(`macos description is not the source-build snippet: ${portDescription}`);
+}
 if (guideDescription === portDescription) fail('macOS descriptions are identical');
 if (guideDescription === frontValue('macos-guide.md', 'description')) {
   fail('macos-guide still publishes the synced description, which does not separate it from the port page');
