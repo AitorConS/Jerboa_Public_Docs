@@ -28,7 +28,7 @@ export const ogImage = {
 
 /** Descriptive document titles. The layout appends " — jerboa docs". */
 export const seoTitles = {
-  'getting-started': 'Install and run jerboa unikernels',
+  'getting-started': 'Install jerboa and run your first unikernel VM',
   'build-concepts': 'How jerboa build makes Nanos unikernels',
   architecture: 'jerboa architecture: CLI, daemon and VMs',
   benchmarks: 'jerboa unikernel benchmarks versus Docker',
@@ -36,12 +36,12 @@ export const seoTitles = {
   'cli-reference': 'jerboa CLI commands for unikernel VMs',
   compose: 'Run multi-service jerboa unikernel stacks',
   'macos-distribution': 'jerboa macOS app bundle for Apple Silicon',
-  'macos-guide': 'Install and use jerboa unikernels on Apple Silicon',
+  'macos-guide': 'Install jerboa on macOS: unikernel VMs with Spark',
   'macos-shutdown': 'How jerboa stops Nanos guests on macOS',
   'macos-snapshots': 'Snapshot and restore Spark VMs on macOS',
   'macos-spark': "Spark, jerboa's Firecracker fork on macOS",
   'macos-stats': 'CPU and memory stats for jerboa VMs on macOS',
-  macos: 'Build the native jerboa unikernel port on Apple Silicon',
+  macos: 'Build jerboa from source on macOS (advanced)',
   observability: 'Metrics and health for jerboa unikernels',
   'package-recipes': 'Write and publish jerboa package recipes',
   'packages-arm64': 'Build Linux ARM64 packages for jerboa on macOS',
@@ -63,10 +63,12 @@ export function seoTitleFor(slug, title, override) {
  * These win over the jerboa/docs frontmatter description.
  */
 export const seoDescriptions = {
+  'getting-started':
+    'Install jerboa on Linux, macOS or Windows (WSL2), then build and run your first unikernel VM in minutes. Copy-paste commands for networks, volumes and compose.',
   macos:
-    'Build the native jerboa unikernel port on Apple Silicon from source: ARM64 tools, QEMU on HVF, and the limits of this preview.',
+    'Advanced: build the native jerboa port for Apple Silicon from source with the ARM64 toolchain and QEMU on HVF. For everyday use, see the macOS guide with Spark.',
   'macos-guide':
-    'Install jerboa on Apple Silicon and run unikernels with the Desktop app, the CLI and the daemon. There is no Linux VM in between.',
+    'Install jerboa on Apple Silicon from the DMG and run unikernel VMs with Spark, the native Hypervisor.framework engine. Desktop app, CLI, networking and compose.',
 };
 
 export function seoDescriptionFor(slug, fallback) {

@@ -114,6 +114,9 @@ const structuredData = [
     <main class="doc-main" id="main">
       <p class="eyebrow crumb">{group ? group.title : 'Documentation'}</p>
       <article class="prose">
+        {slug === 'macos' && (
+          <p class="doc-notice">Looking to install jerboa on your Mac? <a href="/macos-guide/">See the macOS guide</a>.</p>
+        )}
         <slot />
       </article>
       {(previous || following) && (
@@ -281,7 +284,8 @@ const structuredData = [
   .prose :global(th), .prose :global(td) { padding: var(--space-12) var(--space-16) var(--space-12) 0; border-bottom: var(--hairline) solid var(--border); text-align: left; vertical-align: top; }
   .prose :global(td) { color: var(--text-body); }
   .prose :global(th) { font: var(--weight-medium) var(--text-12) / var(--leading-body) var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--text-muted); white-space: nowrap; }
-  .prose :global(blockquote) { padding: var(--space-12) var(--space-16); border-left: var(--focus-width) solid var(--accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--accent-soft); }
+  .prose :global(blockquote),
+  .doc-notice { padding: var(--space-12) var(--space-16); border-left: var(--focus-width) solid var(--accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--accent-soft); }
   .prose :global(blockquote > :last-child) { margin-bottom: 0; }
   .prose :global(hr) { border: 0; border-top: var(--hairline) solid var(--border); margin: var(--space-32) 0; }
   .prose :global(img) { max-width: 100%; height: auto; border-radius: var(--radius-md); }
