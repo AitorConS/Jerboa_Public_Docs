@@ -174,7 +174,7 @@ assertSnippet('macos description', portDescription, { unikernel: false });
 if (guideDescription !== 'Install jerboa on Apple Silicon from the DMG and run unikernel VMs with Spark, the native Hypervisor.framework engine. Desktop app, CLI, networking and compose.') {
   fail(`macos-guide description is not the install snippet: ${guideDescription}`);
 }
-if (portDescription !== 'Advanced: build the native jerboa port for Apple Silicon from source with the ARM64 toolchain and QEMU on HVF. For everyday use, see the macOS guide with Spark.') {
+if (portDescription !== 'Advanced: compile jerboa from source on macOS, then boot ARM64 guests in QEMU on HVF. This is the source-build path. The macOS guide is the normal install.') {
   fail(`macos description is not the source-build snippet: ${portDescription}`);
 }
 if (guideDescription === portDescription) fail('macOS descriptions are identical');
@@ -184,8 +184,48 @@ if (guideDescription === frontValue('macos-guide.md', 'description')) {
 if (!/Desktop/.test(guideDescription) || /QEMU/.test(guideDescription)) {
   fail('macos-guide description should be the install guide, not the QEMU port');
 }
-if (!/QEMU/.test(portDescription) || !/HVF/.test(portDescription) || /Desktop/.test(portDescription)) {
-  fail('macos description should be the native port, not the install guide');
+if (!/QEMU/.test(portDescription) || !/HVF/.test(portDescription) || /Desktop/.test(portDescription) || /Spark/.test(portDescription)) {
+  fail('macos description should be the source build, not the install guide');
+}
+if (portDescription.length < 140) fail(`macos description is ${portDescription.length} characters`);
+const portFullTitle = `${portTitle} — jerboa docs`;
+if (portFullTitle.length >= 60) fail(`macos title is ${portFullTitle.length} characters with the suffix`);
+
+const postgresTitle = seoTitleFor('postgres-arm64', 'PostgreSQL ARM64 on Nanos', frontValue('postgres-arm64.md', 'seoTitle'));
+const postgresDescription = seoDescriptionFor('postgres-arm64', frontValue('postgres-arm64.md', 'description'));
+assertSnippet('postgres-arm64 title', postgresTitle, { unikernel: false });
+assertSnippet('postgres-arm64 description', postgresDescription);
+if (postgresTitle !== 'Run PostgreSQL on ARM64 with jerboa') {
+  fail(`postgres-arm64 title does not lead with the query: ${postgresTitle}`);
+}
+if (postgresDescription !== 'Run PostgreSQL on an ARM64 Nanos unikernel with jerboa. Stock PostgreSQL cannot run, so you build a patched threaded fork. Experimental, not production.') {
+  fail(`postgres-arm64 description is not the fixture snippet: ${postgresDescription}`);
+}
+if (postgresDescription.length < 140) fail(`postgres-arm64 description is ${postgresDescription.length} characters`);
+const postgresFullTitle = `${postgresTitle} — jerboa docs`;
+if (postgresFullTitle.length >= 60) fail(`postgres-arm64 title is ${postgresFullTitle.length} characters with the suffix`);
+if (postgresDescription === frontValue('postgres-arm64.md', 'description')) {
+  fail('postgres-arm64 still publishes the synced description');
+}
+
+const sparkTitle = seoTitleFor('macos-spark', 'Spark on macOS', frontValue('macos-spark.md', 'seoTitle'));
+const sparkDescription = seoDescriptionFor('macos-spark', frontValue('macos-spark.md', 'description'));
+assertSnippet('macos-spark title', sparkTitle, { unikernel: false });
+assertSnippet('macos-spark description', sparkDescription);
+if (sparkTitle !== "Firecracker on macOS: jerboa's Spark fork") {
+  fail(`macos-spark title does not say what Firecracker on macOS is: ${sparkTitle}`);
+}
+if (sparkDescription !== "For Apple Silicon on macOS 26, Spark is jerboa's Firecracker fork: a microVM backend on Hypervisor.framework for ARM64 unikernels, because macOS has no KVM.") {
+  fail(`macos-spark description is not the Firecracker snippet: ${sparkDescription}`);
+}
+if (!/Apple Silicon/.test(sparkDescription) || !/macOS 26/.test(sparkDescription)) {
+  fail('macos-spark description should say who Firecracker on macOS is for');
+}
+if (sparkDescription.length < 140) fail(`macos-spark description is ${sparkDescription.length} characters`);
+const sparkFullTitle = `${sparkTitle} — jerboa docs`;
+if (sparkFullTitle.length >= 60) fail(`macos-spark title is ${sparkFullTitle.length} characters with the suffix`);
+if (sparkDescription === frontValue('macos-spark.md', 'description')) {
+  fail('macos-spark still publishes the synced description');
 }
 
 if (failures.length) {

@@ -39,13 +39,13 @@ export const seoTitles = {
   'macos-guide': 'Install jerboa on macOS: unikernel VMs with Spark',
   'macos-shutdown': 'How jerboa stops Nanos guests on macOS',
   'macos-snapshots': 'Snapshot and restore Spark VMs on macOS',
-  'macos-spark': "Spark, jerboa's Firecracker fork on macOS",
+  'macos-spark': "Firecracker on macOS: jerboa's Spark fork",
   'macos-stats': 'CPU and memory stats for jerboa VMs on macOS',
   macos: 'Build jerboa from source on macOS (advanced)',
   observability: 'Metrics and health for jerboa unikernels',
   'package-recipes': 'Write and publish jerboa package recipes',
   'packages-arm64': 'Build Linux ARM64 packages for jerboa on macOS',
-  'postgres-arm64': 'PostgreSQL on ARM64 Nanos with jerboa',
+  'postgres-arm64': 'Run PostgreSQL on ARM64 with jerboa',
   'registry-protocol': 'jerboa unikernel image registry protocol',
   registry: 'Push and pull jerboa unikernel images',
   'release-process': 'How jerboa releases are built and published',
@@ -59,16 +59,20 @@ export function seoTitleFor(slug, title, override) {
 }
 
 /**
- * Search snippets for pages whose synced descriptions would compete.
- * These win over the jerboa/docs frontmatter description.
+ * Search snippets. These win over the jerboa/docs frontmatter description,
+ * which docs:sync would otherwise publish.
  */
 export const seoDescriptions = {
   'getting-started':
     'Install jerboa on Linux, macOS or Windows (WSL2), then build and run your first unikernel VM in minutes. Copy-paste commands for networks, volumes and compose.',
   macos:
-    'Advanced: build the native jerboa port for Apple Silicon from source with the ARM64 toolchain and QEMU on HVF. For everyday use, see the macOS guide with Spark.',
+    'Advanced: compile jerboa from source on macOS, then boot ARM64 guests in QEMU on HVF. This is the source-build path. The macOS guide is the normal install.',
   'macos-guide':
     'Install jerboa on Apple Silicon from the DMG and run unikernel VMs with Spark, the native Hypervisor.framework engine. Desktop app, CLI, networking and compose.',
+  'macos-spark':
+    "For Apple Silicon on macOS 26, Spark is jerboa's Firecracker fork: a microVM backend on Hypervisor.framework for ARM64 unikernels, because macOS has no KVM.",
+  'postgres-arm64':
+    'Run PostgreSQL on an ARM64 Nanos unikernel with jerboa. Stock PostgreSQL cannot run, so you build a patched threaded fork. Experimental, not production.',
 };
 
 export function seoDescriptionFor(slug, fallback) {
