@@ -1,9 +1,9 @@
 {
-  "architecture": "2026-11-22",
+  "architecture": "2026-12-03",
   "benchmarks": "2026-11-18",
   "build-concepts": "2026-11-18",
   "changelog": "2026-11-18",
-  "cli-reference": "2026-11-24",
+  "cli-reference": "2026-12-03",
   "compose": "2026-11-24",
   "getting-started": "2026-11-24",
   "macos": "2026-11-22",
@@ -20,5 +20,5 @@
   "registry": "2026-11-22",
   "registry-protocol": "2026-11-19",
   "release-process": "2026-11-22",
-  "troubleshooting": "2026-11-22"
+  "troubleshooting": "2026-12-03"
 }
