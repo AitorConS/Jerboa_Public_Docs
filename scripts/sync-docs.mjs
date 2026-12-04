@@ -64,6 +64,9 @@ for (const file of files) {
   const raw = await readFile(path.join(source, 'docs', file), 'utf8');
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
   if (!match) continue; // no frontmatter: a working note, not a site page
+  // A page jerboa keeps only to point at its new address (nav_exclude): the
+  // site redirects that URL instead (legacyRedirects in redirects.mjs).
+  if (/^nav_exclude:\s*true\s*$/m.test(match[1])) continue;
   const unquote = (value) => value?.replace(/^(["'])(.*)\1$/, '$2');
   const title = unquote(match[1].match(/^title:\s*(.+)$/m)?.[1]);
   const order = Number(match[1].match(/^nav_order:\s*(\d+)$/m)?.[1]);

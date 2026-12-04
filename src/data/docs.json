@@ -1,7 +1,7 @@
 {
   "versions": {
-    "cli": "0.63.0",
-    "kernel": "0.2.5"
+    "cli": "0.64.0",
+    "kernel": "0.2.6"
   },
   "pages": [
     {
@@ -101,9 +101,9 @@
       "order": 12
     },
     {
-      "title": "Spark snapshots on macOS",
-      "slug": "macos-snapshots",
-      "url": "/macos-snapshots/",
+      "title": "VM snapshots",
+      "slug": "snapshots",
+      "url": "/snapshots/",
       "order": 13
     },
     {
