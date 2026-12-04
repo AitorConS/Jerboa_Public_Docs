@@ -186,7 +186,7 @@ connections.
   VM in place and recreates its network identity, DNS and published ports.
   VMs with volumes are rejected; snapshots are local-development artifacts,
   not portable backups. Established TCP connections are not preserved. See
-  [snapshot requirements and acceptance](/macos-snapshots/).
+  [snapshot requirements and acceptance](/snapshots/).
 - x86 emulation requires QEMU; Spark rejects `--emulate-x86`.
 - Stop requests a VirtIO power-button shutdown. The updated Nanos kernel sends
   SIGTERM and synchronizes kernel-held writes before powering off. A compatible

@@ -61,22 +61,52 @@
       "permanent": true
     },
     {
-      "source": "/:slug(macos-distribution|registry-protocol|getting-started|macos-snapshots|package-recipes|release-process|troubleshooting|build-concepts|macos-shutdown|packages-arm64|postgres-arm64|cli-reference|observability|architecture|macos-guide|macos-spark|macos-stats|benchmarks|changelog|registry|compose|macos)",
+      "source": "/macos-snapshots",
+      "destination": "/snapshots/",
+      "permanent": true
+    },
+    {
+      "source": "/macos-snapshots/",
+      "destination": "/snapshots/",
+      "permanent": true
+    },
+    {
+      "source": "/macos-snapshots.html",
+      "destination": "/snapshots/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/macos-snapshots",
+      "destination": "/snapshots/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/macos-snapshots/",
+      "destination": "/snapshots/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/macos-snapshots.html",
+      "destination": "/snapshots/",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(macos-distribution|registry-protocol|getting-started|package-recipes|release-process|troubleshooting|build-concepts|macos-shutdown|packages-arm64|postgres-arm64|cli-reference|observability|architecture|macos-guide|macos-spark|macos-stats|benchmarks|changelog|snapshots|registry|compose|macos)",
       "destination": "/:slug/",
       "permanent": true
     },
     {
-      "source": "/:slug(macos-distribution|registry-protocol|getting-started|macos-snapshots|package-recipes|release-process|troubleshooting|build-concepts|macos-shutdown|packages-arm64|postgres-arm64|cli-reference|observability|architecture|macos-guide|macos-spark|macos-stats|benchmarks|changelog|registry|compose|macos).html",
+      "source": "/:slug(macos-distribution|registry-protocol|getting-started|package-recipes|release-process|troubleshooting|build-concepts|macos-shutdown|packages-arm64|postgres-arm64|cli-reference|observability|architecture|macos-guide|macos-spark|macos-stats|benchmarks|changelog|snapshots|registry|compose|macos).html",
       "destination": "/:slug/",
       "permanent": true
     },
     {
-      "source": "/docs/:slug(macos-distribution|registry-protocol|getting-started|macos-snapshots|package-recipes|release-process|troubleshooting|build-concepts|macos-shutdown|packages-arm64|postgres-arm64|cli-reference|observability|architecture|macos-guide|macos-spark|macos-stats|benchmarks|changelog|registry|compose|macos)",
+      "source": "/docs/:slug(macos-distribution|registry-protocol|getting-started|package-recipes|release-process|troubleshooting|build-concepts|macos-shutdown|packages-arm64|postgres-arm64|cli-reference|observability|architecture|macos-guide|macos-spark|macos-stats|benchmarks|changelog|snapshots|registry|compose|macos)",
       "destination": "/:slug/",
       "permanent": true
     },
     {
-      "source": "/docs/:slug(macos-distribution|registry-protocol|getting-started|macos-snapshots|package-recipes|release-process|troubleshooting|build-concepts|macos-shutdown|packages-arm64|postgres-arm64|cli-reference|observability|architecture|macos-guide|macos-spark|macos-stats|benchmarks|changelog|registry|compose|macos)/",
+      "source": "/docs/:slug(macos-distribution|registry-protocol|getting-started|package-recipes|release-process|troubleshooting|build-concepts|macos-shutdown|packages-arm64|postgres-arm64|cli-reference|observability|architecture|macos-guide|macos-spark|macos-stats|benchmarks|changelog|snapshots|registry|compose|macos)/",
       "destination": "/:slug/",
       "permanent": true
     }
