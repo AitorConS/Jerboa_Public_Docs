@@ -38,7 +38,6 @@ export const seoTitles = {
   'macos-distribution': 'jerboa macOS app bundle for Apple Silicon',
   'macos-guide': 'Install jerboa on macOS: unikernel VMs with Spark',
   'macos-shutdown': 'How jerboa stops Nanos guests on macOS',
-  'macos-snapshots': 'Snapshot and restore Spark VMs on macOS',
   'macos-spark': "Spark, jerboa's Firecracker fork on macOS",
   'macos-stats': 'CPU and memory stats for jerboa VMs on macOS',
   macos: 'Build jerboa from source on macOS (advanced)',
@@ -48,6 +47,7 @@ export const seoTitles = {
   'postgres-arm64': 'PostgreSQL on ARM64 Nanos with jerboa',
   'registry-protocol': 'jerboa unikernel image registry protocol',
   registry: 'Push and pull jerboa unikernel images',
+  snapshots: 'Snapshot and restore jerboa VMs on Linux and macOS',
   'release-process': 'How jerboa releases are built and published',
   troubleshooting: 'Fix jerboa and Nanos unikernel errors',
 };
