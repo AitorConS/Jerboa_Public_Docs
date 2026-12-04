@@ -4,7 +4,7 @@
 // verifies the result. Only real pages and renamed URLs redirect: a missing
 // URL must answer 404 on the first request.
 
-/** The fixed redirects: the old home and `/docs` aliases, and the Spark rename. */
+/** The fixed redirects: the old home and `/docs` aliases, the Spark rename and moved pages. */
 export const legacyRedirects = [
   ['/', '/getting-started/'],
   ['/index.html', '/getting-started/'],
@@ -17,6 +17,13 @@ export const legacyRedirects = [
   ['/docs/macos-firecracker', '/macos-spark/'],
   ['/docs/macos-firecracker/', '/macos-spark/'],
   ['/docs/macos-firecracker.html', '/macos-spark/'],
+  // jerboa moved the macOS snapshot page to snapshots.md (Linux too).
+  ['/macos-snapshots', '/snapshots/'],
+  ['/macos-snapshots/', '/snapshots/'],
+  ['/macos-snapshots.html', '/snapshots/'],
+  ['/docs/macos-snapshots', '/snapshots/'],
+  ['/docs/macos-snapshots/', '/snapshots/'],
+  ['/docs/macos-snapshots.html', '/snapshots/'],
 ];
 
 /** The shapes of a page URL that redirect to `/<slug>/`. `:slug` is the page. */
